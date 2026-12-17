@@ -40,5 +40,5 @@
 
 ## License
 
-โค้ดใช้ [MIT License](LICENSE) © 2026 getta16
+โค้ดใช้ [MIT License](LICENSE) © 2026 iWASAM
 ไม่ครอบคลุมข้อมูลตัวอย่าง Bald Eagle (`data/baldeagle/` และส่วนเดียวกันใน `data/samples.js`) ซึ่งมาจากตัวอย่างที่แจกพร้อม HEC-ResSim ของ U.S. Army Corps of Engineers, Hydrologic Engineering Center
