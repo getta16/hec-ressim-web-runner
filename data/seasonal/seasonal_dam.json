@@ -1,0 +1,751 @@
+{
+ "format": "ressim-web/1",
+ "name": "Seasonal Dam",
+ "units": "SI",
+ "note": "ข้อมูลสมมติเพื่อการสาธิต ไม่ใช่เขื่อนจริง / Synthetic data for demonstration, not a real dam",
+ "window": {
+  "start": "2025-01-01 00:00",
+  "end": "2026-01-01 00:00",
+  "dt": 24
+ },
+ "nodes": [
+  {
+   "id": "dam",
+   "name": "Upper Dam",
+   "type": "reservoir",
+   "x": 260,
+   "y": 90,
+   "inflow": {
+    "series": "Dam Inflow"
+   },
+   "pool": [
+    [
+     126,
+     0,
+     0
+    ],
+    [
+     128,
+     0.561,
+     0.468
+    ],
+    [
+     130,
+     1.481,
+     2.468
+    ],
+    [
+     132,
+     2.613,
+     6.531
+    ],
+    [
+     134,
+     3.908,
+     13.028
+    ],
+    [
+     136,
+     5.341,
+     22.256
+    ],
+    [
+     138,
+     6.895,
+     34.473
+    ],
+    [
+     140,
+     8.555,
+     49.906
+    ],
+    [
+     142,
+     10.314,
+     68.76
+    ],
+    [
+     144,
+     12.163,
+     91.222
+    ],
+    [
+     146,
+     14.096,
+     117.468
+    ],
+    [
+     148,
+     16.108,
+     147.66
+    ],
+    [
+     150,
+     18.195,
+     181.951
+    ],
+    [
+     152,
+     20.353,
+     220.487
+    ],
+    [
+     154,
+     22.578,
+     263.407
+    ],
+    [
+     156,
+     24.867,
+     310.841
+    ],
+    [
+     158,
+     27.219,
+     362.917
+    ],
+    [
+     160,
+     29.63,
+     419.756
+    ],
+    [
+     162,
+     32.098,
+     481.475
+    ],
+    [
+     164,
+     34.622,
+     548.187
+    ],
+    [
+     166,
+     37.2,
+     620
+    ],
+    [
+     168,
+     39.83,
+     697.021
+    ]
+   ],
+   "evap": [
+    115,
+    125,
+    165,
+    175,
+    160,
+    135,
+    130,
+    125,
+    115,
+    115,
+    110,
+    110
+   ],
+   "seepage": 0.3,
+   "outlets": [
+    {
+     "name": "River outlet",
+     "kind": "controlled",
+     "table": [
+      [
+       134,
+       0
+      ],
+      [
+       135,
+       18
+      ],
+      [
+       136,
+       25.5
+      ],
+      [
+       139,
+       40.2
+      ],
+      [
+       144,
+       56.9
+      ],
+      [
+       149,
+       69.7
+      ],
+      [
+       154,
+       80.5
+      ],
+      [
+       159,
+       90
+      ],
+      [
+       164,
+       98.6
+      ]
+     ]
+    },
+    {
+     "name": "Gated spillway",
+     "kind": "controlled",
+     "table": [
+      [
+       154,
+       0
+      ],
+      [
+       154.5,
+       16.1
+      ],
+      [
+       155,
+       45.6
+      ],
+      [
+       155.5,
+       83.8
+      ],
+      [
+       156,
+       129
+      ],
+      [
+       156.5,
+       180.2
+      ],
+      [
+       157,
+       236.9
+      ],
+      [
+       157.5,
+       298.6
+      ],
+      [
+       158,
+       364.8
+      ],
+      [
+       158.5,
+       435.3
+      ],
+      [
+       159,
+       509.8
+      ],
+      [
+       159.5,
+       588.2
+      ],
+      [
+       160,
+       670.2
+      ],
+      [
+       160.5,
+       755.7
+      ],
+      [
+       161,
+       844.5
+      ],
+      [
+       161.5,
+       936.6
+      ],
+      [
+       162,
+       1031.8
+      ],
+      [
+       162.5,
+       1130
+      ],
+      [
+       163,
+       1231.2
+      ],
+      [
+       163.5,
+       1335.2
+      ],
+      [
+       164,
+       1442
+      ],
+      [
+       164.5,
+       1551.5
+      ],
+      [
+       165,
+       1663.6
+      ],
+      [
+       165.5,
+       1778.3
+      ],
+      [
+       166,
+       1895.6
+      ],
+      [
+       166.5,
+       2015.3
+      ],
+      [
+       167,
+       2137.4
+      ],
+      [
+       167.5,
+       2261.9
+      ],
+      [
+       168,
+       2388.7
+      ]
+     ]
+    },
+    {
+     "name": "Emergency spillway",
+     "kind": "uncontrolled",
+     "table": [
+      [
+       162,
+       0
+      ],
+      [
+       162.5,
+       36.1
+      ],
+      [
+       163,
+       102
+      ],
+      [
+       163.5,
+       187.4
+      ],
+      [
+       164,
+       288.5
+      ],
+      [
+       164.5,
+       403.2
+      ],
+      [
+       165,
+       530
+      ],
+      [
+       165.5,
+       667.9
+      ],
+      [
+       166,
+       816
+      ],
+      [
+       166.5,
+       973.7
+      ],
+      [
+       167,
+       1140.4
+      ],
+      [
+       167.5,
+       1315.7
+      ],
+      [
+       168,
+       1499.1
+      ]
+     ]
+    }
+   ],
+   "opsets": [
+    {
+     "name": "Seasonal guide curve",
+     "guide": "Conservation",
+     "zones": [
+      {
+       "name": "Top of Dam",
+       "levels": [
+        [
+         "01-01",
+         166
+        ]
+       ],
+       "rules": [
+        "Release up to inflow",
+        "Min environmental flow"
+       ]
+      },
+      {
+       "name": "Flood Control",
+       "levels": [
+        [
+         "01-01",
+         162
+        ]
+       ],
+       "rules": [
+        "Max channel release",
+        "Rate of increase",
+        "Rate of decrease",
+        "Min environmental flow"
+       ]
+      },
+      {
+       "name": "Conservation",
+       "levels": [
+        [
+         "01-01",
+         159
+        ],
+        [
+         "02-01",
+         158.5
+        ],
+        [
+         "05-31",
+         151
+        ],
+        [
+         "08-15",
+         152
+        ],
+        [
+         "10-15",
+         157
+        ],
+        [
+         "11-20",
+         159.5
+        ],
+        [
+         "12-31",
+         159
+        ]
+       ],
+       "rules": [
+        "Max channel release",
+        "Irrigation supply",
+        "Min environmental flow",
+        "Rate of decrease"
+       ]
+      },
+      {
+       "name": "Drought",
+       "levels": [
+        [
+         "01-01",
+         142
+        ]
+       ],
+       "rules": [
+        "Min environmental flow"
+       ]
+      },
+      {
+       "name": "Inactive",
+       "levels": [
+        [
+         "01-01",
+         136
+        ]
+       ],
+       "rules": [],
+       "inactive": true
+      }
+     ],
+     "rules": [
+      {
+       "name": "Max channel release",
+       "type": "max",
+       "by": "const",
+       "value": 220
+      },
+      {
+       "name": "Min environmental flow",
+       "type": "min",
+       "by": "const",
+       "value": 5
+      },
+      {
+       "name": "Irrigation supply",
+       "type": "min",
+       "by": "date",
+       "table": [
+        [
+         "01-01",
+         26
+        ],
+        [
+         "04-15",
+         26
+        ],
+        [
+         "05-15",
+         12
+        ],
+        [
+         "10-31",
+         12
+        ],
+        [
+         "11-20",
+         26
+        ],
+        [
+         "12-31",
+         26
+        ]
+       ]
+      },
+      {
+       "name": "Release up to inflow",
+       "type": "max",
+       "by": "inflow",
+       "table": [
+        [
+         0,
+         0
+        ],
+        [
+         5000,
+         5000
+        ]
+       ]
+      },
+      {
+       "name": "Rate of increase",
+       "type": "incr",
+       "value": 4
+      },
+      {
+       "name": "Rate of decrease",
+       "type": "decr",
+       "value": 4
+      }
+     ]
+    },
+    {
+     "name": "Fixed guide curve",
+     "guide": "Conservation",
+     "zones": [
+      {
+       "name": "Top of Dam",
+       "levels": [
+        [
+         "01-01",
+         166
+        ]
+       ],
+       "rules": [
+        "Release up to inflow",
+        "Min environmental flow"
+       ]
+      },
+      {
+       "name": "Flood Control",
+       "levels": [
+        [
+         "01-01",
+         162
+        ]
+       ],
+       "rules": [
+        "Max channel release",
+        "Rate of increase",
+        "Rate of decrease",
+        "Min environmental flow"
+       ]
+      },
+      {
+       "name": "Conservation",
+       "levels": [
+        [
+         "01-01",
+         159.5
+        ]
+       ],
+       "rules": [
+        "Max channel release",
+        "Irrigation supply",
+        "Min environmental flow",
+        "Rate of decrease"
+       ]
+      },
+      {
+       "name": "Drought",
+       "levels": [
+        [
+         "01-01",
+         142
+        ]
+       ],
+       "rules": [
+        "Min environmental flow"
+       ]
+      },
+      {
+       "name": "Inactive",
+       "levels": [
+        [
+         "01-01",
+         136
+        ]
+       ],
+       "rules": [],
+       "inactive": true
+      }
+     ],
+     "rules": [
+      {
+       "name": "Max channel release",
+       "type": "max",
+       "by": "const",
+       "value": 220
+      },
+      {
+       "name": "Min environmental flow",
+       "type": "min",
+       "by": "const",
+       "value": 5
+      },
+      {
+       "name": "Irrigation supply",
+       "type": "min",
+       "by": "date",
+       "table": [
+        [
+         "01-01",
+         26
+        ],
+        [
+         "04-15",
+         26
+        ],
+        [
+         "05-15",
+         12
+        ],
+        [
+         "10-31",
+         12
+        ],
+        [
+         "11-20",
+         26
+        ],
+        [
+         "12-31",
+         26
+        ]
+       ]
+      },
+      {
+       "name": "Release up to inflow",
+       "type": "max",
+       "by": "inflow",
+       "table": [
+        [
+         0,
+         0
+        ],
+        [
+         5000,
+         5000
+        ]
+       ]
+      },
+      {
+       "name": "Rate of increase",
+       "type": "incr",
+       "value": 4
+      },
+      {
+       "name": "Rate of decrease",
+       "type": "decr",
+       "value": 4
+      }
+     ]
+    }
+   ],
+   "down": {
+    "to": "weir",
+    "method": "muskingum",
+    "K": 24,
+    "X": 0.2,
+    "n": 1
+   }
+  },
+  {
+   "id": "weir",
+   "name": "Irrigation Weir",
+   "type": "junction",
+   "x": 340,
+   "y": 250,
+   "inflow": {
+    "series": "Side Flow"
+   },
+   "divert": {
+    "name": "Main canal",
+    "monthly": [
+     22,
+     24,
+     22,
+     14,
+     10,
+     16,
+     16,
+     10,
+     4,
+     4,
+     14,
+     22
+    ]
+   },
+   "down": {
+    "to": "town",
+    "method": "null"
+   }
+  },
+  {
+   "id": "town",
+   "name": "Town Gauge",
+   "type": "junction",
+   "x": 300,
+   "y": 390,
+   "limit": 250,
+   "down": null
+  }
+ ],
+ "alternatives": [
+  {
+   "name": "Seasonal",
+   "ops": {
+    "dam": "Seasonal guide curve"
+   },
+   "start": {
+    "dam": 157
+   }
+  },
+  {
+   "name": "Fixed",
+   "ops": {
+    "dam": "Fixed guide curve"
+   },
+   "start": {
+    "dam": 157
+   }
+  }
+ ]
+}

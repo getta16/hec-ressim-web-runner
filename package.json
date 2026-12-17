@@ -1,0 +1,9 @@
+{
+  "name": "hec-ressim-web-runner",
+  "private": true,
+  "scripts": {
+    "test": "node tools/test.js",
+    "samples": "node tools/make-samples.js",
+    "serve": "node tools/serve.js"
+  }
+}

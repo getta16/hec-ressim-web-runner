@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HEC-ResSim Web Runner</title>
+<script>
+// apply saved theme before first paint
+try { const t = localStorage.getItem('ressim-theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch (_) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="ressim.css">
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <div class="toprow">
+      <span class="eyebrow">HEC-ResSim 4.x · web runner</span>
+      <div class="prefs">
+        <div class="seg" role="group" aria-label="Language / ภาษา">
+          <button id="lang-th" aria-pressed="true" lang="th">ไทย</button>
+          <button id="lang-en" aria-pressed="false" lang="en">EN</button>
+        </div>
+        <button class="switch" id="theme" role="switch" aria-checked="false"><span class="track"></span><span data-i18n="darkMode"></span></button>
+      </div>
+    </div>
+    <h1>HEC-ResSim Web Runner</h1>
+    <p class="lede" data-i18n="lede"></p>
+    <div class="notice" role="note"><span>⚠</span><span data-i18n-html="notice"></span></div>
+    <div class="notice err" role="alert" id="err" hidden></div>
+    <div class="notice info" role="status" id="info" hidden></div>
+  </header>
+
+  <div class="runbar">
+    <div class="runbar-inner">
+      <select class="proj" id="sel-proj" data-i18n-title="projTip" data-i18n-aria="projTip"></select>
+      <button class="btn ghost" id="up-files" data-i18n="upFiles" data-i18n-title="upFilesTip"></button>
+      <button class="btn ghost" id="up-folder" data-i18n="upFolder" data-i18n-title="upFolderTip"></button>
+      <input type="file" id="in-files" multiple hidden>
+      <input type="file" id="in-folder" webkitdirectory multiple hidden>
+      <button class="btn" id="run" data-i18n="run"></button>
+      <button class="btn ghost" id="reset" data-i18n="reset"></button>
+      <span class="runlog" id="runlog" aria-live="polite"></span>
+    </div>
+  </div>
+
+  <section class="panel" aria-labelledby="s-title">
+    <div class="panel-head"><h2 id="s-title" data-i18n="setupTitle"></h2><span class="hint" id="s-hint"></span></div>
+    <div class="setup">
+      <div class="field"><label for="sel-alt">Alternative</label><select id="sel-alt"></select></div>
+      <div class="field"><label for="c-start" data-i18n="start"></label><input type="datetime-local" id="c-start" step="60"></div>
+      <div class="field"><label for="c-end" data-i18n="end"></label><input type="datetime-local" id="c-end" step="60"></div>
+      <div class="field"><label for="c-dt">Time step</label><select id="c-dt"></select></div>
+      <div class="field"><label for="q-scale" data-i18n="qScale"></label><input id="q-scale" inputmode="decimal" value="100"></div>
+      <div class="field"><span class="note" id="c-info"></span></div>
+      <div class="row-actions">
+        <button class="btn ghost sm" id="c-fit" data-i18n="fitWin"></button>
+        <button class="btn ghost sm" id="alt-dup" data-i18n="altDup"></button>
+        <button class="btn ghost sm" id="alt-del" data-i18n="altDel"></button>
+      </div>
+    </div>
+    <div class="bc">
+      <div class="panel-head"><h3 data-i18n="altTitle"></h3><span class="hint" data-i18n="altHint"></span></div>
+      <div class="ed" id="alt-res"></div>
+    </div>
+    <div class="bc">
+      <div class="panel-head"><h3 data-i18n="inTitle"></h3><span class="hint" data-i18n="inHint"></span></div>
+      <div class="ed" id="inflows"></div>
+    </div>
+    <div class="drop" id="drop">
+      <span data-i18n="dropHere"></span>
+      <div class="filelist" id="filelist"></div>
+    </div>
+  </section>
+
+  <section class="kpis" id="kpis" aria-label="Summary"></section>
+
+  <section class="main" id="main">
+    <div class="panel net-panel" id="net-panel">
+      <div class="panel-head net-head"><h2 data-i18n="netTitle"></h2>
+        <button type="button" class="switch" id="net-edit" role="switch" aria-checked="false"><span class="track"></span><span data-i18n="edit"></span></button>
+        <button type="button" class="switch" id="net-mode" role="switch" aria-checked="false"><span class="track"></span><span data-i18n="listView"></span></button>
+        <span class="hint" id="net-hint"></span></div>
+      <div class="net-box" id="net-box">
+        <svg id="net" role="group" aria-label="Reservoir network"></svg>
+        <div class="zoom-ctl">
+          <button type="button" id="z-in" data-i18n-title="zIn" aria-label="Zoom in">+</button>
+          <button type="button" id="z-out" data-i18n-title="zOut" aria-label="Zoom out">−</button>
+          <button type="button" id="z-all" data-i18n-title="zAll" aria-label="Zoom to all">◎</button>
+          <button type="button" id="z-fit" data-i18n-title="zFit" aria-pressed="false" aria-label="Enlarge">⤢</button>
+        </div>
+        <div class="net-tools" id="net-tools" hidden>
+          <button type="button" class="btn ghost sm" id="add-res" data-i18n="addRes"></button>
+          <button type="button" class="btn ghost sm" id="add-jn" data-i18n="addJn"></button>
+          <button type="button" class="btn ghost sm" id="del-node" data-i18n="delNode"></button>
+        </div>
+        <span class="zoom-lvl" id="z-lvl"></span>
+      </div>
+      <div class="net-list" id="net-list" hidden>
+        <div class="list-tools">
+          <div class="nl-search" id="nl-search">
+            <input type="search" id="nl-q" data-i18n-ph="listSearch" data-i18n-aria="listSearch" autocomplete="off" spellcheck="false">
+            <span class="nl-filter" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 3h12l-4.6 5.4V13l-2.8 1.2V8.4z"/></svg></span>
+            <select id="nl-kind" data-i18n-aria="listKind"></select>
+          </div>
+        </div>
+        <div class="list-box"><div class="nl" id="nl" role="listbox" tabindex="0"></div></div>
+        <span class="hint" id="nl-count"></span>
+      </div>
+      <div class="net-foot"><div class="legend" id="net-legend"></div></div>
+    </div>
+    <div class="panel chart-panel">
+      <div class="panel-head">
+        <div style="display:grid;gap:2px"><span class="eyebrow" id="el-kind"></span><h2 id="el-name"></h2></div>
+        <div class="chips" id="el-chips"></div>
+      </div>
+      <div class="legend" id="legend"></div>
+      <div class="chart-box" id="chart-box">
+        <svg id="chart" role="img" aria-label="Pool elevation and flow"></svg>
+        <div class="empty" id="chart-empty" hidden></div>
+        <div class="tip" id="tip" hidden></div>
+        <button type="button" class="c-reset" id="c-reset" hidden data-i18n="cReset"></button>
+      </div>
+      <p class="hint" data-i18n="chartHint"></p>
+      <div class="fit" id="fit" hidden></div>
+    </div>
+  </section>
+
+  <section class="panel" id="ops-panel" aria-labelledby="o-title">
+    <div class="panel-head"><h2 id="o-title"></h2><span class="hint" data-i18n="opsHint"></span></div>
+    <div id="ops" class="ops"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="p-title">
+    <div class="panel-head"><h2 id="p-title"></h2><span class="hint" data-i18n="paramsHint"></span></div>
+    <div id="params" class="ops"></div>
+  </section>
+
+  <section class="panel" id="dec-panel" aria-labelledby="d-title">
+    <div class="panel-head"><h2 id="d-title"></h2><span class="hint" data-i18n="decHint"></span></div>
+    <div class="tbl-wrap decbox"><table id="decision"></table></div>
+  </section>
+
+  <section class="panel" aria-labelledby="t-title">
+    <div class="panel-head"><h2 id="t-title" data-i18n="tblTitle"></h2><span class="hint" data-i18n="tblHint"></span>
+      <div class="t-tools"><button class="btn ghost sm" id="t-csv">⭳ CSV</button><button class="btn ghost sm" id="t-xlsx">⭳ Excel</button></div></div>
+    <div class="tbl-wrap"><table id="summary"></table></div>
+  </section>
+
+  <section class="panel" id="cmp-panel" aria-labelledby="cmp-title">
+    <div class="panel-head"><h2 id="cmp-title" data-i18n="cmpTitle"></h2><span class="hint" data-i18n="cmpHint"></span></div>
+    <div class="tbl-wrap"><table id="compare"></table></div>
+  </section>
+
+  <section class="panel" id="w-panel" aria-labelledby="w-title" hidden>
+    <h2 id="w-title" data-i18n="wTitle"></h2>
+    <ul class="warns" id="warns"></ul>
+  </section>
+
+  <section class="panel" aria-labelledby="f-title">
+    <div class="panel-head"><h2 id="f-title" data-i18n="filesTitle"></h2><span class="hint" data-i18n="filesHint"></span></div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="file-meta"><span class="hint" id="file-desc"></span><span style="display:flex;gap:8px"><button class="btn ghost" id="copy" data-i18n="copy"></button><button class="btn ghost" id="download" data-i18n="download"></button></span></div>
+    <pre class="file" id="file" tabindex="0"></pre>
+  </section>
+
+  <section class="panel" aria-labelledby="m-title">
+    <h2 id="m-title" data-i18n="methodsTitle"></h2>
+    <div class="methods" data-i18n-html="methods"></div>
+  </section>
+</div>
+
+<script src="engine.js"></script>
+<script src="dss.js"></script>
+<script src="rsys.js"></script>
+<script src="xlsx.js"></script>
+<script src="data/samples.js"></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+/* HEC-ResSim additions; app.css is the shared stylesheet of the HEC-HMS / HEC-RAS web runners */
+:root { --s-in: #74837f; --s-guide: #b86e00; --s-limit: #b83433; --s-div: #6b4fa3; --z0: #b83433; --z1: #2a78d6; --z2: #1d7440; --z3: #b86e00; --z4: #74837f; }
+:root[data-theme="dark"] { --s-in: #9aaba7; --s-guide: #e9a94c; --s-limit: #e66767; --s-div: #a98fe0; --z0: #e66767; --z1: #3987e5; --z2: #5cc28a; --z3: #e9a94c; --z4: #9aaba7; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --s-in: #9aaba7; --s-guide: #e9a94c; --s-limit: #e66767; --s-div: #a98fe0; --z0: #e66767; --z1: #3987e5; --z2: #5cc28a; --z3: #e9a94c; --z4: #9aaba7; } }
+.notice.info { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
+.notice.info b { color: var(--accent); } .notice ul { margin: 4px 0 0; padding-left: 18px; }
+.net-panel { grid-template-rows: auto minmax(340px, 1fr) auto; }
+.net-tools { position: absolute; left: 8px; top: 8px; display: flex; flex-wrap: wrap; gap: 6px; max-width: calc(100% - 60px); }
+.net-tools .btn { background: var(--surface); }
+#net .link { stroke: var(--s-ws); opacity: .6; stroke-linecap: round; }
+#net .arrow { fill: var(--s-ws); }
+#net .lbl, #net .pk { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; }
+#net .node .fill { fill: var(--s-ws); opacity: .55; pointer-events: none; }
+#net .node.over .shape { stroke: var(--bad); stroke-width: 2.2; }
+#net .node:focus-visible { outline: none; } #net .node:focus-visible .shape { stroke: var(--accent); stroke-width: 3; }
+#net.edit .node { cursor: move; }
+.chart-panel { align-content: start; }
+#chart { touch-action: pan-y; }
+#chart .line { fill: none; stroke-width: 1.8; stroke-linejoin: round; }
+#chart .elev, #chart .out { stroke: var(--s-ws); stroke-width: 2.1; } #chart .in { stroke: var(--s-in); } #chart .unreg { stroke: var(--s-in); stroke-dasharray: 5 4; }
+#chart .guide { stroke: var(--s-guide); stroke-dasharray: 7 4; } #chart .limit { stroke: var(--s-limit); stroke-dasharray: 4 4; stroke-width: 1.5; }
+#chart .spill, #chart .div { stroke: var(--s-div); stroke-width: 1.5; } #chart .local { stroke: var(--s-base); stroke-width: 1.3; }
+#chart .ref { stroke: var(--s-ref); stroke-dasharray: 2 4; stroke-width: 2.4; }
+#chart .zone { stroke: none; opacity: .09; } #chart .zlbl { font: 500 11px var(--font-body); fill: var(--ink-2); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
+#chart .hair { stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 3 3; }
+#chart .ptitle { font: 600 12px var(--font-body); fill: var(--ink-2); }
+.tip .why { max-width: 260px; color: var(--ink-2); border-top: 1px solid var(--grid); padding-top: 3px; }
+
+.ed { overflow-x: auto; }
+.ed table, .ops table { min-width: 0; width: auto; }
+.ed th, .ed td, .ops th, .ops td { padding: 3px 8px 3px 0; text-align: left; border-bottom: 0; }
+.ed td:nth-child(2), .ops td:nth-child(2) { color: var(--ink); }
+.ed tbody tr, .ops tbody tr { cursor: default; } .ed tbody tr:hover, .ops tbody tr:hover { background: transparent; }
+.ed input, .ed select, .ops input:not([type=checkbox]), .ops select { font: 13px var(--font-mono); padding: 4px 7px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); min-width: 0; }
+.ed input, .ops input:not([type=checkbox]) { width: 96px; } .ops input.wide { width: 190px; } .ed select, .ops select { max-width: 280px; }
+.ed .changed, .ops .changed { border-color: var(--accent) !important; background: var(--accent-soft) !important; }
+.ed [aria-invalid="true"], .ops [aria-invalid="true"] { border-color: var(--bad) !important; }
+.ed :is(input, select):focus-visible, .ops :is(input, select, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.ops { display: grid; gap: 14px; min-width: 0; }
+.ops h3 { font-size: 15px; font-weight: 600; }
+.ops .block { display: grid; gap: 8px; align-content: start; border-top: 1px solid var(--grid); padding-top: 12px; min-width: 0; overflow-x: auto; }
+.ops .block:first-child { border-top: 0; padding-top: 0; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; align-items: start; }
+.card { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--bg); display: grid; gap: 8px; align-content: start; min-width: 0; overflow-x: auto; }
+.ops .card input:not([type=checkbox]), .ops .card select { background: var(--surface); }
+.card-head { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; } .ops .card-head > input { flex: 1 1 120px; font-family: var(--font-body); font-weight: 600; }
+.zkey { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+.icb { font: 600 13px/1 var(--font-body); width: 24px; height: 24px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink-2); cursor: pointer; padding: 0; flex: none; }
+.icb:hover:not(:disabled) { color: var(--accent); border-color: var(--accent); } .icb:disabled { opacity: .35; cursor: default; }
+.prio { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.prio li { display: flex; gap: 5px; align-items: center; font-size: 13px; } .prio li > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.prio li > b { font: 500 11.5px var(--font-mono); color: var(--muted); width: 16px; }
+.inline { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--ink-2); } .inline label { display: inline-flex; gap: 6px; align-items: center; }
+.scroll { max-height: 300px; overflow: auto; }
+.months { display: flex; flex-wrap: wrap; gap: 6px; } .months label { display: grid; gap: 2px; font-size: 11.5px; color: var(--muted); } .ops .months input { width: 66px; }
+.decbox { max-height: 380px; overflow-y: auto; } .decbox th { position: sticky; top: 0; background: var(--surface); }
+#decision td:nth-child(3), #decision th:nth-child(3), #decision td:nth-child(4), #decision th:nth-child(4) { text-align: left; font-family: var(--font-body); }
+#decision td:first-child, #decision td:nth-child(2) { font-family: var(--font-mono); font-weight: 400; color: var(--ink); }
+@media (max-width: 600px) { .net-head h2 { flex-basis: 100%; } }
+.outs { max-height: 460px; display: grid; gap: 10px; grid-auto-rows: max-content; }
+.ops .card table { justify-self: start; }
