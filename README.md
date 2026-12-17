@@ -35,3 +35,5 @@
 | `app.js`, `i18n.js`, `ressim.css`, `app.css` | หน้าเว็บ ข้อความไทย/อังกฤษ และสไตล์ |
 | `data/` | โปรเจกต์ตัวอย่าง: Bald Eagle มาจาก HEC ส่วน Seasonal และ Twin Dams เป็นข้อมูลสมมติ |
 | `tools/` | `npm test`, `npm run samples`, `npm run serve`, `compare.js`, `import-ressim.js` |
+
+เมื่อแก้ไฟล์ `.js` หรือ `.css` ให้เพิ่มเลข `?v=` ใน `index.html` ด้วย ผู้ใช้จะได้ไม่ติดไฟล์เก่าในแคช
