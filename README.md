@@ -37,3 +37,8 @@
 | `tools/` | `npm test`, `npm run samples`, `npm run serve`, `compare.js`, `import-ressim.js` |
 
 เมื่อแก้ไฟล์ `.js` หรือ `.css` ให้เพิ่มเลข `?v=` ใน `index.html` ด้วย ผู้ใช้จะได้ไม่ติดไฟล์เก่าในแคช
+
+## License
+
+โค้ดใช้ [MIT License](LICENSE) © 2026 getta16
+ไม่ครอบคลุมข้อมูลตัวอย่าง Bald Eagle (`data/baldeagle/` และส่วนเดียวกันใน `data/samples.js`) ซึ่งมาจากตัวอย่างที่แจกพร้อม HEC-ResSim ของ U.S. Army Corps of Engineers, Hydrologic Engineering Center

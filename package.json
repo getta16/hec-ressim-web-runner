@@ -1,6 +1,7 @@
 {
   "name": "hec-ressim-web-runner",
   "private": true,
+  "license": "MIT",
   "scripts": {
     "test": "node tools/test.js",
     "samples": "node tools/make-samples.js",
