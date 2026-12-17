@@ -64,7 +64,7 @@
     M = clone(model); M0 = clone(model); SER = series; alt = 0; scale = 100; OUT = null; ALL = []; status = 'idle'; NV.k = 0; CV = null;
     const r = reservoirs()[0]; sel = (r || M.nodes[0]).id;
     if (!T(M.window.start) || !T(M.window.end)) fitWindow();
-    renderAll(); run();
+    renderAll();
   }
   function openSample(id) {
     showError(''); showInfo('');
@@ -176,13 +176,15 @@
     } catch (e) { OUT = null; ALL = []; status = 'err'; showError(errText(e)); }
     renderResults();
   }
+  // nothing is computed until Run is pressed: switching alternative shows its result from the last run, if there is one
+  function showAlt() { OUT = ALL[alt] || null; if (status !== 'pending') { status = OUT ? 'ok' : 'idle'; showError(''); } renderAll(); }
   function markChanged() { if (status !== 'err' || OUT) status = 'pending'; else status = 'pending'; renderStatus(); }
   function renderStatus() {
     const s = { idle: ['', t('stIdle')], ok: ['ok', runInfo ? t('stOk', ...runInfo) : ''], pending: ['pend', t('stPend')], err: ['bad', t('stErr')] }[status];
-    $('runlog').innerHTML = `<span class="${s[0]}">${esc(s[1])}</span>`; $('run').classList.toggle('attn', status === 'pending'); $('kpis').classList.toggle('stale', status === 'pending');
+    $('runlog').innerHTML = `<span class="${s[0]}">${esc(s[1])}</span>`; $('run').classList.toggle('attn', status === 'pending' || status === 'idle'); $('kpis').classList.toggle('stale', status === 'pending');
   }
   $('run').addEventListener('click', run);
-  $('reset').addEventListener('click', () => { M = clone(M0); alt = Math.min(alt, M.alternatives.length - 1); scale = 100; if (!node(sel)) sel = M.nodes[0].id; NV.k = 0; renderAll(); run(); });
+  $('reset').addEventListener('click', () => { M = clone(M0); alt = Math.min(alt, M.alternatives.length - 1); scale = 100; if (!node(sel)) sel = M.nodes[0].id; NV.k = 0; OUT = null; ALL = []; status = 'idle'; showError(''); renderAll(); });
 
   // ---------- editing: every input carries the path of its value ----------
   const get = (o, path) => path.split('/').reduce((x, k) => x == null ? undefined : x[k], o);
@@ -259,7 +261,7 @@
     $('inflows').innerHTML = `<table><thead><tr><th>${esc(t('node'))}</th><th>${esc(t('seriesL'))}</th><th>${esc(t('factor'))}</th><th>${esc(t('peak'))} (${U().q})</th></tr></thead><tbody>${list.map(x => { const own = (a.inflows || {})[x.id], p = own ? `${ap}/inflows/${x.id}` : `nodes/${M.nodes.indexOf(x)}/inflow`, f = own || x.inflow || {}, s = SER[f.series]; let m = NaN; if (s) for (const v of s.values) if (!(v <= m) && !Number.isNaN(v)) m = v; return `<tr><td>${esc(x.name)}</td><td>${`<select data-p="${esc(p)}/series" data-k="series" class="${changed(p + '/series').trim()}" aria-label="${esc(x.name)}">${opts(seriesOpts(f.series), f.series)}</select>`}</td><td>${inp(p + '/factor', 'opt', t('factor'), 'placeholder="1"')}</td><td class="num">${s ? fq(m * (f.factor ?? 1) * scale / 100) : '—'}</td></tr>`; }).join('')}</tbody></table>`;
     $('filelist').innerHTML = Object.keys(SER).slice(0, 14).map(k => `<span class="chip mono">${esc(k)}</span>`).join('') + (Object.keys(SER).length > 14 ? `<span class="chip">+${Object.keys(SER).length - 14}</span>` : '');
   }
-  $('sel-alt').addEventListener('change', (e) => { alt = +e.target.value; CV = null; renderAll(); run(); });
+  $('sel-alt').addEventListener('change', (e) => { alt = +e.target.value; CV = null; showAlt(); });
   $('c-start').addEventListener('change', (e) => { if (!e.target.value) return; M.window.start = e.target.value.replace('T', ' ').slice(0, 16); if (M.window.lookback && T(M.window.lookback) >= T(M.window.start)) delete M.window.lookback; markChanged(); renderSetup(); });
   $('c-end').addEventListener('change', (e) => { if (!e.target.value) return; M.window.end = e.target.value.replace('T', ' ').slice(0, 16); markChanged(); renderSetup(); });
   $('c-dt').addEventListener('change', (e) => { M.window.dt = +e.target.value; markChanged(); renderSetup(); });
@@ -270,8 +272,8 @@
     M.window.start = R.iso(a); M.window.end = R.iso(b); delete M.window.lookback; const h = Math.max(...used.map(s => s.interval)) / 60; M.window.dt = DTS.filter(x => x <= Math.max(h, 0.25)).pop();
   }
   $('c-fit').addEventListener('click', () => { fitWindow(); CV = null; markChanged(); renderSetup(); });
-  $('alt-dup').addEventListener('click', () => { const a = clone(A()); a.name = uniq(M.alternatives, a.name); delete a.ref; M.alternatives.push(a); alt = M.alternatives.length - 1; renderAll(); run(); });
-  $('alt-del').addEventListener('click', () => { if (M.alternatives.length < 2) return; M.alternatives.splice(alt, 1); alt = Math.max(0, alt - 1); renderAll(); run(); });
+  $('alt-dup').addEventListener('click', () => { const a = clone(A()); a.name = uniq(M.alternatives, a.name); delete a.ref; M.alternatives.push(a); alt = M.alternatives.length - 1; showAlt(); });
+  $('alt-del').addEventListener('click', () => { if (M.alternatives.length < 2) return; M.alternatives.splice(alt, 1); ALL.splice(alt, 1); alt = Math.max(0, alt - 1); showAlt(); });
 
   // ---------- KPIs ----------
   function renderKpis() {
@@ -470,7 +472,7 @@
     $('cmp-panel').hidden = !OUT || M.alternatives.length < 2; if ($('cmp-panel').hidden) return; const { head, rows, rs } = cmpRows();
     $('compare').innerHTML = `<thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map((r, i) => `<tr tabindex="0" data-i="${i}" class="${i === alt ? 'sel' : ''}">${r.map((v, k) => `<td>${v == null ? '—' : k < 2 ? esc(v) : k < 2 + 2 * rs && !(k % 2) ? fx(v) : fq(v)}</td>`).join('')}</tr>`).join('')}</tbody>`;
   }
-  rowAct('compare', (r) => { const i = +r.dataset.i; if (i === alt) return; alt = i; renderAll(); if (status === 'pending') { run(); return; } OUT = ALL[i]; if (OUT) { status = 'ok'; renderResults(); } else run(); });
+  rowAct('compare', (r) => { const i = +r.dataset.i; if (i === alt) return; alt = i; showAlt(); });
   function renderWarns() { const w = OUT ? OUT.warnings : []; $('w-panel').hidden = !w.length; $('warns').innerHTML = w.map(x => `<li>${esc((I18N[LANG].W[x.code] || ((...a) => `${x.code} ${a.join(' ')}`))(...x.args))}</li>`).join(''); }
 
   // ---------- files and export ----------
